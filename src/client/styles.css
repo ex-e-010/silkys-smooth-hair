@@ -1,3 +1,4 @@
+/* Look: Amber Veil with Hidden Salon. Picked because: It feels secretive but still needs to be inviting for customers. */
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
@@ -42,39 +43,39 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --background: #fff6eb;
+  --foreground: #302041;
+  --card: #fffdf8;
+  --card-foreground: #302041;
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.45 0.18 277);
-  --primary-foreground: oklch(0.985 0 0);
+  --primary: #523260;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.965 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.965 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.965 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted: #f5ebdf;
+  --muted-foreground: #635365;
+  --accent: #e0eee8;
+  --accent-foreground: #173e39;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.45 0.18 277);
+  --border: #dfcbaa;
+  --input: #b89972;
+  --ring: #246252;
   --radius: 0.625rem;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
+  --sidebar: #fffaf2;
   --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.45 0.18 277);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.965 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-primary: #523260;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0eee8;
+  --sidebar-accent-foreground: #173e39;
   --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.45 0.18 277);
+  --sidebar-ring: #246252;
 }
 
 @layer base {
@@ -83,9 +84,32 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
   }
 }
 
 /* The salon footer (about + hours) is for customers; the owner sees the same on the dashboard. */
 html[data-owner] #salon-info { display: none; }
+
+h1, h2 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.salon-entry {
+  background-image: radial-gradient(ellipse at top, #ffdf9c85, transparent 65%),
+                    radial-gradient(ellipse at bottom right, #f4ccbf66, transparent 55%);
+}
+
+.salon-entry form {
+  box-shadow: inset 0 0 0 5px var(--card), inset 0 0 0 6px #ebd7ad,
+              0 18px 50px #52326014;
+}
+
+.salon-entry h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-style: italic;
+  color: var(--primary);
+}
+
+.salon-entry button[type="submit"] { border-radius: 2rem; }
