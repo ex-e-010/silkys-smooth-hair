@@ -28,15 +28,15 @@ export function OwnerLogin({ passwordSet, onSignedIn }: { passwordSet: boolean; 
   };
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-background p-4">
+    <main className="salon-entry flex flex-1 items-center justify-center bg-background p-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-xl border bg-card p-6 shadow-sm">
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+        <div className="flex flex-col items-center gap-3 text-center">
+          <div className="flex h-9 w-9 items-center justify-center rounded-t-full border border-[#d7ad68] bg-accent-foreground text-[#fbd58e]">
             <Scissors className="h-4 w-4" />
           </div>
           <h1 className="text-lg font-semibold">{salon.name}</h1>
         </div>
-        <p className="text-sm text-muted-foreground">Owner sign-in</p>
+        <p className="text-center text-sm text-muted-foreground">Owner sign-in</p>
         {!passwordSet && (
           <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
             {SET_PASSWORD_MESSAGE}
