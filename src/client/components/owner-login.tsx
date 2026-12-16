@@ -1,5 +1,6 @@
+import { SalonMark } from "./salon-mark";
 import { useState } from "preact/hooks";
-import { Scissors } from "lucide-preact";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -31,12 +32,10 @@ export function OwnerLogin({ passwordSet, onSignedIn }: { passwordSet: boolean; 
     <main className="salon-entry flex flex-1 items-center justify-center bg-background p-4">
       <form onSubmit={submit} className="w-full max-w-sm space-y-4 rounded-xl border bg-card p-6 shadow-sm">
         <div className="flex flex-col items-center gap-3 text-center">
-          <div className="flex h-9 w-9 items-center justify-center rounded-t-full border border-[#d7ad68] bg-accent-foreground text-[#fbd58e]">
-            <Scissors className="h-4 w-4" />
-          </div>
+          <SalonMark />
           <h1 className="text-lg font-semibold">{salon.name}</h1>
         </div>
-        <a href="/book" className="block rounded-full bg-accent-foreground py-3 text-center font-semibold text-white">Book an appointment</a>
+        <a href="/book" className="w-full rounded-full bg-primary py-3 text-center font-semibold text-primary-foreground hover:bg-primary/90">Book an appointment</a>
         <p className="text-center text-sm text-muted-foreground">Owner sign-in</p>
         {!passwordSet && (
           <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
