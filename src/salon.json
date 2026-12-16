@@ -1,9 +1,9 @@
 {
   "name": "silky's smooth hair",
-  "about": "A professional hair salon for women formulated with generations of secrets and hair knowledge. We’re open on Tuesdays from 10:00 AM to 4:00 PM.",
+  "about": "A professional hair salon for women formulated with generations of secrets and hair knowledge.",
   "opening_hours": {
     "Monday": "11:00-19:00",
-    "Tuesday": "10:00-16:00",
+    "Tuesday": "closed",
     "Wednesday": "11:00-19:00",
     "Thursday": "11:00-19:00",
     "Friday": "11:00-19:00",
