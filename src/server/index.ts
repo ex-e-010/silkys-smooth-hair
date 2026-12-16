@@ -1,3 +1,4 @@
+import { booking } from "./booking";
 import { OpenAPIHono, createRoute, z } from "@hono/zod-openapi";
 import { initDB, query, get, getCreated, run } from "./db.js";
 import { findConflicts, describeConflicts, toMinutes, type Busy } from "./scheduling.js";
@@ -21,6 +22,7 @@ app.use("*", async (c, next) => {
   await next();
 });
 app.use("/api/*", requireOwner);
+app.route("/api/public", booking);
 
 // Owner login (password from the OWNER_PASSWORD secret, never in the code).
 app.post("/api/login", login);

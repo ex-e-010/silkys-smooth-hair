@@ -1,3 +1,4 @@
+import { BookingPage } from "./components/booking-page";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import salon from "../salon.json";
 import { OwnerLogin } from "./components/owner-login";
@@ -20,6 +21,11 @@ type Session = { owner: boolean; password_set: boolean };
 
 /** Ask the server whether the owner is signed in; show the sign-in form until they are. */
 export function App() {
+  if (window.location.pathname.replace(/\/$/, "") === "/book") return <BookingPage />;
+  return <OwnerSession />;
+}
+
+function OwnerSession() {
   const [session, setSession] = useState<Session | null>(null);
   useEffect(() => { document.title = salon.name; }, []);
   useEffect(() => {
