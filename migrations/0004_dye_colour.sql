@@ -1,0 +1,1 @@
+ALTER TABLE appointments ADD COLUMN dye_colour TEXT NOT NULL DEFAULT '';

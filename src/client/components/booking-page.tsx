@@ -25,6 +25,7 @@ export function BookingPage() {
   const [date, setDate] = useState("");
   const [period, setPeriod] = useState("");
   const [time, setTime] = useState("");
+  const [colour, setColour] = useState("");
   const [name, setName] = useState("");
   const [slots, setSlots] = useState<string[]>();
   const [error, setError] = useState("");
@@ -76,7 +77,7 @@ export function BookingPage() {
     try {
       const response = await fetch("/api/public/book", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service, staff, date, time, name: name.trim() }),
+        body: JSON.stringify({ service, staff, date, time, name: name.trim(), dye_colour: colour.trim() }),
       });
       if (response.status === 201) setDone(true);
       else if (response.status === 409) {
@@ -108,6 +109,7 @@ export function BookingPage() {
         </header>
         {done ? <div role="status" className="space-y-3 text-center">
           <p>{selected?.name} with {stylist?.name}</p>
+          {colour.trim() && <p className="break-words">Dye preference — {colour.trim()}</p>}
           <p className="font-semibold">{day} at {displayTime(time)}</p>
           <a href="/book" className="inline-block text-primary underline">Book another appointment</a>
         </div> : menu ? <fieldset disabled={busy} className="min-w-0 space-y-5 text-sm font-semibold">
@@ -154,12 +156,22 @@ export function BookingPage() {
                 </div>
               </>}
           </fieldset>}
+          <label className="block">Preferred hair dye colour (optional)
+            <input className={field} list="dye-shades" maxLength={40} autoComplete="off"
+              placeholder="Choose or type a shade" value={colour}
+              onInput={e => setColour(e.currentTarget.value)} />
+          </label>
+          <datalist id="dye-shades">
+            {["Black", "Dark brown", "Chestnut", "Honey blonde", "Copper", "Auburn", "Platinum blonde"].map(shade =>
+              <option key={shade} value={shade} />)}
+          </datalist>
           <label className="block">Demo name
             <input className={field} required maxLength={60} autoComplete="off" placeholder="Use a made-up name"
               value={name} onInput={e => setName(e.currentTarget.value)} />
           </label>
           {time && <div role="status" className="rounded-lg bg-secondary p-3 text-center text-secondary-foreground">
             <p>{selected?.name} with {stylist?.name}</p>
+            {colour.trim() && <p className="break-words">Dye preference — {colour.trim()}</p>}
             <p className="font-normal">{day} at {displayTime(time)} · ${selected?.price}</p>
           </div>}
           <Button className="w-full" size="lg" type="submit" disabled={!time || !name.trim()}>

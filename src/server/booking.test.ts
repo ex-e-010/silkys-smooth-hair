@@ -34,3 +34,17 @@ test("public booking rejects blocked, closed, past, invalid and too-late times",
   }
   assert.equal((await guest("POST", "/api/public/book", { ...pick, name: " " })).status, 400);
 });
+
+test("the owner calendar keeps each dye preference with the correct stylist, including blank choices", async t => {
+  const { guest, owner } = await startApp(t);
+  for (const [staff, dye_colour] of [[1, "Copper"], [2, ""], [3, "  Ash brown  "]] as const) {
+    const result = await guest("POST", "/api/public/book", { ...pick, staff, dye_colour });
+    assert.equal(result.status, 201);
+    assert.deepEqual(result.body, { ok: true });
+    const calendar = await owner("GET", "/api/calendar?start=" + date + "&end=" + date);
+    const entry = calendar.body.appointments.find((a: { staff_id: number }) => a.staff_id === staff);
+    assert.equal(entry.dye_colour, dye_colour.trim());
+    assert.ok(entry.staff_name);
+  }
+  assert.equal((await guest("POST", "/api/public/book", { ...pick, staff: 4, dye_colour: "x".repeat(41) })).status, 400);
+});
