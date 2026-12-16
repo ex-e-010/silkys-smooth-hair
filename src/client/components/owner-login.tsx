@@ -36,6 +36,7 @@ export function OwnerLogin({ passwordSet, onSignedIn }: { passwordSet: boolean; 
           </div>
           <h1 className="text-lg font-semibold">{salon.name}</h1>
         </div>
+        <a href="/book" className="block rounded-full bg-accent-foreground py-3 text-center font-semibold text-white">Book an appointment</a>
         <p className="text-center text-sm text-muted-foreground">Owner sign-in</p>
         {!passwordSet && (
           <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
