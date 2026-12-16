@@ -290,10 +290,11 @@ export function CalendarView() {
                           borderLeftColor: member.color,
                         }}
                         onClick={() => navigate(`/appointments/${apt.id}`)}
-                        title={`${apt.start_time} - ${apt.end_time} ${apt.client_name ?? ""}`}
+                        title={`${apt.start_time} - ${apt.end_time} ${apt.client_name ?? ""}${apt.dye_colour ? " · Dye: " + apt.dye_colour : ""}`}
                       >
                         <div className="text-[10px] font-medium text-muted-foreground">{apt.start_time} - {apt.end_time}</div>
                         <div className="truncate text-xs font-semibold">{apt.client_name}</div>
+                        {apt.dye_colour && <div className="truncate text-xs font-medium">Dye: {apt.dye_colour}</div>}
                         {services && height > 50 && <div className="truncate text-[10px] text-muted-foreground">{services}</div>}
                         {height > 40 && <div className="text-[10px] font-medium">${apt.total_price.toFixed(2)}</div>}
                       </button>

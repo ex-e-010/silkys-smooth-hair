@@ -114,6 +114,7 @@ const AppointmentSchema = z.object({
   client_phone: z.string().optional(),
   staff_name: z.string().nullable().optional(),
   staff_color: z.string().nullable().optional(),
+  dye_colour: z.string().optional(),
   service_names: z.string().nullable().optional(),
   latest_note: z.string().nullable().optional(),
   appointment_services: z.array(AppointmentServiceSchema).optional(),

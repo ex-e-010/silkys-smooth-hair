@@ -19,6 +19,7 @@ export interface Appointment {
   client_phone?: string;
   staff_name?: string | null;
   staff_color?: string | null;
+  dye_colour?: string;
   service_names?: string | null;
   latest_note?: string | null;
   appointment_services?: AppointmentService[];

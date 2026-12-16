@@ -22,6 +22,7 @@ const selection = z.object({
 const request = selection.extend({
   time: z.string().regex(/^\d\d:\d\d$/),
   name: z.string().trim().min(1).max(60),
+  dye_colour: z.string().trim().max(40).optional(),
 }).strict();
 
 booking.get("/menu", async (c) => {
@@ -87,8 +88,8 @@ booking.post("/book", async c => {
       AND NOT EXISTS (SELECT 1 FROM blocked_slots WHERE staff_id=? AND blocked_date=?
         AND start_time<? AND end_time>?)`)
       .bind(name,staff,service,item.duration,item.price,staff,date,end,time,staff,date,end,time),
-    db.prepare(`INSERT INTO appointments(identifier,client_id,staff_id,scheduled_date,start_time,end_time,total_price)
-      SELECT ?,last_insert_rowid(),?,?,?,?,? WHERE changes()=1`).bind(ref,staff,date,time,end,item.price),
+    db.prepare(`INSERT INTO appointments(identifier,client_id,staff_id,scheduled_date,start_time,end_time,total_price,dye_colour)
+      SELECT ?,last_insert_rowid(),?,?,?,?,?,? WHERE changes()=1`).bind(ref,staff,date,time,end,item.price,input.data.dye_colour ?? ""),
     db.prepare(`INSERT INTO appointment_services(appointment_id,service_id,price,duration)
       SELECT id,?,?,? FROM appointments WHERE identifier=?`).bind(service,item.price,item.duration,ref),
   ]);
