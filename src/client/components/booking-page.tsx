@@ -1,3 +1,4 @@
+import { groupSlots } from "../lib/booking-times";
 import { SalonMark } from "./salon-mark";
 import { useEffect, useState } from "preact/hooks";
 import { CalendarCheck } from "lucide-preact";
@@ -22,6 +23,7 @@ export function BookingPage() {
   const [service, setService] = useState(0);
   const [staff, setStaff] = useState(0);
   const [date, setDate] = useState("");
+  const [period, setPeriod] = useState("");
   const [time, setTime] = useState("");
   const [name, setName] = useState("");
   const [slots, setSlots] = useState<string[]>();
@@ -60,6 +62,7 @@ export function BookingPage() {
   }, [date, service, staff, retry]);
 
   function resetTime() {
+    setPeriod("");
     setTime("");
     setSlots(undefined);
     setError("");
@@ -88,6 +91,9 @@ export function BookingPage() {
     }
   }
 
+  const groups = groupSlots(slots ?? []);
+  const activeGroup = groups.find(group => group.label === period) ?? groups[0];
+  const closedTuesday = salon.opening_hours.Tuesday === "closed";
   const selected = menu?.services.find(s => s.id === service);
   const stylist = menu?.staff.find(s => s.id === staff);
   const day = date && parseDate(date).toLocaleDateString("en-AU", { dateStyle: "full" });
@@ -117,6 +123,7 @@ export function BookingPage() {
               </select>
             </label>
             <label className="min-w-0">Date
+              {closedTuesday && <span className="ml-2 text-xs font-normal text-muted-foreground">Closed on Tuesdays</span>}
               <input type="date" required min={menu.today} value={date} className={field}
                 onInput={e => { resetTime(); setDate(e.currentTarget.value); }} />
             </label>
@@ -124,17 +131,37 @@ export function BookingPage() {
           {date && <fieldset aria-live="polite">
             <legend className="mb-2">Available times</legend>
             {!slots ? !error && "Checking times…" : !slots.length ?
-              <p className="font-normal">{parseDate(date).getDay() === 2 ? "Closed on Tuesdays." : "No times available."} Try another date.</p> :
-              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {slots.map(t => <Button key={t} type="button" className="min-h-11 px-1" aria-pressed={time === t}
-                  variant={time === t ? "default" : "outline"} onClick={() => { setTime(t); setError(""); }}>{displayTime(t)}</Button>)}
-              </div>}
+              <p className="font-normal">{closedTuesday && parseDate(date).getDay() === 2 ? "Closed on Tuesdays." : "No times available."} Try another date.</p> :
+              <>
+                <div role="group" aria-label="Time of day" className="mb-3 flex gap-1">
+                  {groups.map(group => (
+                    <Button key={group.label} type="button" className="min-h-11 flex-1 px-1 text-xs sm:text-sm"
+                      aria-pressed={activeGroup === group}
+                      variant={activeGroup === group ? "default" : "outline"}
+                      onClick={() => {
+                        if (activeGroup !== group) {
+                          setPeriod(group.label);
+                          setTime("");
+                        }
+                      }}>
+                      {group.label}
+                    </Button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                  {activeGroup.times.map(t => <Button key={t} type="button" className="min-h-11 px-1" aria-pressed={time === t}
+                    variant={time === t ? "default" : "outline"} onClick={() => { setTime(t); setError(""); }}>{displayTime(t)}</Button>)}
+                </div>
+              </>}
           </fieldset>}
           <label className="block">Demo name
             <input className={field} required maxLength={60} autoComplete="off" placeholder="Use a made-up name"
               value={name} onInput={e => setName(e.currentTarget.value)} />
           </label>
-          {time && <p className="rounded-lg bg-secondary p-3 text-center text-secondary-foreground">{day} at {displayTime(time)} · ${selected?.price}</p>}
+          {time && <div role="status" className="rounded-lg bg-secondary p-3 text-center text-secondary-foreground">
+            <p>{selected?.name} with {stylist?.name}</p>
+            <p className="font-normal">{day} at {displayTime(time)} · ${selected?.price}</p>
+          </div>}
           <Button className="w-full" size="lg" type="submit" disabled={!time || !name.trim()}>
             {busy ? "Booking…" : "Confirm appointment"}
           </Button>
