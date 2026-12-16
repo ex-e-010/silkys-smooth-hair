@@ -1,3 +1,4 @@
+/* Look: Velvet Hour. Picked because: Privacy makes customers feel special and the hidden garden green feels natural. */
 /* Look: Amber Veil with Hidden Salon. Picked because: It feels secretive but still needs to be inviting for customers. */
 @import "tailwindcss";
 
@@ -43,6 +44,43 @@
 }
 
 :root {
+  --background: #351b2b;
+  --foreground: #f9e9db;
+  --card: #401f32;
+  --card-foreground: #f9e9db;
+  --popover: #401f32;
+  --popover-foreground: #f9e9db;
+  --primary: #f3c482;
+  --primary-foreground: #351b2b;
+  --secondary: #164c40;
+  --secondary-foreground: #f9e9db;
+  --muted: #49283a;
+  --muted-foreground: #dcc3bd;
+  --accent: #164c40;
+  --accent-foreground: #d0e6cc;
+  --destructive: #c92530;
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: #855c50;
+  --input: #ab8171;
+  --ring: #f3c482;
+  --radius: 0.625rem;
+  --chart-1: oklch(64.6% 55.5% 41.116);
+  --chart-2: oklch(60% 29.5% 184.704);
+  --chart-3: oklch(39.8% 17.5% 227.392);
+  --chart-4: oklch(82.8% 47.25% 84.429);
+  --chart-5: oklch(76.9% 47% 70.08);
+  --sidebar: #251321;
+  --sidebar-foreground: #f9e9db;
+  --sidebar-primary: #f3c482;
+  --sidebar-primary-foreground: #351b2b;
+  --sidebar-accent: #164c40;
+  --sidebar-accent-foreground: #fff9ea;
+  --sidebar-border: #855c50;
+  --sidebar-ring: #f3c482;
+}
+
+/* Preserve the light workspace for the calendar and its colour-coded appointments. */
+html[data-owner] {
   --background: #fff6eb;
   --foreground: #302041;
   --card: #fffdf8;
@@ -57,17 +95,9 @@
   --muted-foreground: #635365;
   --accent: #e0eee8;
   --accent-foreground: #173e39;
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
   --border: #dfcbaa;
   --input: #b89972;
   --ring: #246252;
-  --radius: 0.625rem;
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
   --sidebar: #fffaf2;
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: #523260;
@@ -92,24 +122,44 @@
 html[data-owner] #salon-info { display: none; }
 
 h1, h2 {
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 .salon-entry {
-  background-image: radial-gradient(ellipse at top, #ffdf9c85, transparent 65%),
-                    radial-gradient(ellipse at bottom right, #f4ccbf66, transparent 55%);
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse 65% 420px at 50% 0, #ffcf7999, transparent 90%),
+    radial-gradient(ellipse at bottom right, #164c4080, transparent 42%),
+    linear-gradient(115deg, #21101e, var(--background), #200f1c);
 }
 
 .salon-entry form {
-  box-shadow: inset 0 0 0 5px var(--card), inset 0 0 0 6px #ebd7ad,
-              0 18px 50px #52326014;
+  background: radial-gradient(ellipse 48% 165px at top, #bc7b37, #784126 47%, transparent), var(--card);
+  border: 1px solid #f0bd75;
+  border-radius: 1.75rem;
+  box-shadow: inset 0 0 0 6px var(--card), inset 0 0 0 7px #edbe76bd,
+              0 -12px 54px #fab95630, 0 18px 50px #16061066;
 }
 
 .salon-entry h1 {
-  font-size: 1.75rem;
-  line-height: 1.2;
-  font-style: italic;
-  color: var(--primary);
+  font-size: clamp(1.85rem, 5vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.salon-entry :is(input, select) {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.salon-entry :is(input, select, button, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
 }
 
 .salon-entry button[type="submit"] { border-radius: 2rem; }
+.salon-entry button[type="submit"]:disabled { opacity: .78; }
+.salon-entry .text-destructive { color: #ffbcb8; }
+.salon-entry a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+.salon-entry input::placeholder { color: var(--muted-foreground); opacity: 1; }

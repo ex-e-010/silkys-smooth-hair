@@ -1,5 +1,6 @@
+import { SalonMark } from "./salon-mark";
 import { useEffect, useState } from "preact/hooks";
-import { CalendarCheck, Scissors } from "lucide-preact";
+import { CalendarCheck } from "lucide-preact";
 import salon from "../../salon.json";
 import { Button } from "./ui/button";
 import { parseDate } from "../lib/dates";
@@ -94,7 +95,7 @@ export function BookingPage() {
     <main className="salon-entry flex flex-1 flex-col items-center justify-center px-3 py-8">
       <form onSubmit={submit} className="w-full max-w-lg space-y-5 rounded-2xl border bg-card p-6 sm:p-9">
         <header className="space-y-2 text-center">
-          {done ? <CalendarCheck className="mx-auto text-primary" /> : <Scissors className="mx-auto text-primary" />}
+          {done ? <CalendarCheck className="mx-auto text-primary" /> : <SalonMark />}
           <p className="text-xs font-bold uppercase tracking-widest text-accent-foreground">{salon.name}</p>
           <h1>{done ? "Your demo appointment is booked" : "Book an appointment"}</h1>
           <p className="text-sm text-muted-foreground">All times are in Melbourne time.</p>
